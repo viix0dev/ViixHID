@@ -1,0 +1,8 @@
+[package]
+name = "dumper"
+version = "0.1.0"
+edition = "2021"
+description = "Prints every HID input report a device sends"
+
+[dependencies]
+hidapi = "2.6.6"

@@ -8,11 +8,14 @@ OpenMouse project.
 ## Layout
 
 ```
+tools/dumper/         dumper: prints every HID input report a device sends (Rust)
 tools/capture/        USBPcap capture + analysis scripts (vendor-independent)
 vendors/attackshark/  Attack Shark protocol notes, captures and device tools
   x8se/               X8SE protocol, captures, x8se_dpi.py and offline tests
   x11/                X11 WinUSB driver package (Windows)
   x3/                 X3 draft notes
+vendors/logitech/     Logitech notes (G402 DPI button event)
+vendors/razer/        Razer notes (DeathAdder V2 Pro DPI button event)
 ```
 
 ## Supported devices
@@ -22,8 +25,17 @@ vendors/attackshark/  Attack Shark protocol notes, captures and device tools
 | Attack Shark | X8SE | Protocol mapped: DPI stages, active stage, checksum, readback, battery |
 | Attack Shark | X11 | Partly supported: WinUSB driver package |
 | Attack Shark | X3 | Draft: captures needed |
+| Logitech | G402 | DPI button event (HID++ `0x8100`) |
+| Razer | DeathAdder V2 Pro | DPI button event (report `0x05`) |
 
-Details per model: [vendors/attackshark/](vendors/attackshark/README.md).
+Details per vendor: [attackshark](vendors/attackshark/README.md),
+[logitech](vendors/logitech/README.md), [razer](vendors/razer/README.md).
+
+## Dumper
+
+Prints every input report a device sends, to see what a button press does.
+Read-only. Download `dumper.exe` from the `latest` release, double-click it and
+pick the device. Details: [tools/dumper/](tools/dumper/README.md).
 
 ## Capture tools
 
@@ -61,4 +73,4 @@ All flags: `python x8se_dpi.py --help`.
 ## Builds
 
 `.github/workflows/build-exe.yml` builds `x8se_dpi.exe` and `Wiremouse.exe` with
-PyInstaller on every push to `main` and publishes them to the `latest` release.
+PyInstaller, and `dumper.exe` with Cargo, on every push to `main` and publishes them to the `latest` release.

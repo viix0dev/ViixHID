@@ -35,6 +35,10 @@ jobs:
         pyinstaller --onefile --console vendors/attackshark/x8se/x8se_dpi.py
         pyinstaller --onefile --noconsole tools/capture/Wiremouse.py
 
+    - name: Build dumper
+      run: cargo build --release
+      working-directory: tools/dumper
+
     - name: Publish to GitHub Releases
       uses: softprops/action-gh-release@v2
       with:
@@ -43,4 +47,5 @@ jobs:
         files: |
           dist/x8se_dpi.exe
           dist/Wiremouse.exe
+          tools/dumper/target/release/dumper.exe
         generate_release_notes: true

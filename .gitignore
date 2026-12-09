@@ -7,4 +7,5 @@ __pycache__
 # Tests & Captures
 captures/
 # C code for some analysis
-reverse.c
+reverse.c# Rust build output
+target/
