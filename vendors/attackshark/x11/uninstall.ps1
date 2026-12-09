@@ -1,4 +1,4 @@
-# OpenMouse Attack Shark X11 — remove the WinUSB driver package.
+# ViixHID Attack Shark X11 — remove the WinUSB driver package.
 #
 # Reverts sign-and-install.ps1: finds our driver package by provider name
 # (locale-independent) and removes it, restoring the default HID driver on the
@@ -8,11 +8,12 @@
 #Requires -RunAsAdministrator
 $ErrorActionPreference = 'Stop'
 
-Write-Host 'Looking for the OpenMouse driver package...'
+Write-Host 'Looking for the Attack Shark X11 driver package...'
 
 # Packages bound to a live device (provider name is locale-independent).
+# 'OpenMouse' is the provider name of packages installed before the rename.
 $infs = @(Get-CimInstance Win32_PnPSignedDriver -ErrorAction SilentlyContinue |
-    Where-Object { $_.DriverProviderName -eq 'OpenMouse' } |
+    Where-Object { $_.DriverProviderName -in @('ViixHID', 'OpenMouse') } |
     ForEach-Object { $_.InfName })
 
 # Also catch a package that was staged in the driver store but never bound: scan
@@ -20,7 +21,7 @@ $infs = @(Get-CimInstance Win32_PnPSignedDriver -ErrorAction SilentlyContinue |
 # any Windows display language) and pull the oemNN.inf published name near it.
 $enum = (& pnputil /enum-drivers) -join "`n"
 foreach ($block in ($enum -split "`r?`n`r?`n")) {
-    if ($block -match 'OpenMouse-AttackShark-X11\.inf') {
+    if ($block -match '(ViixHID|OpenMouse)-AttackShark-X11\.inf') {
         $m = [regex]::Match($block, 'oem\d+\.inf')
         if ($m.Success) { $infs += $m.Value }
     }
@@ -28,7 +29,7 @@ foreach ($block in ($enum -split "`r?`n`r?`n")) {
 $infs = @($infs | Sort-Object -Unique)
 
 if (-not $infs) {
-    Write-Host 'No OpenMouse driver package is installed. Nothing to do.'
+    Write-Host 'No Attack Shark X11 driver package is installed. Nothing to do.'
     return
 }
 

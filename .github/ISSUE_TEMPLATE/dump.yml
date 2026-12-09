@@ -1,0 +1,53 @@
+name: Submit a dump
+description: Share what your mouse sends, captured with dumper.exe
+title: "Dump: <brand> <model>"
+labels: ["dump"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping! Download `dumper.exe` from the [latest release](https://github.com/viix0dev/ViixHID/releases/tag/latest).
+        It only reads from the mouse, it never changes anything.
+
+        1. Close the mouse's software (G HUB, Synapse, ...).
+        2. Run `dumper.exe`, type your mouse's id from the list (e.g. `1532:007d`) and press Enter.
+        3. Do what's asked below, then copy everything the window printed.
+  - type: input
+    id: model
+    attributes:
+      label: Mouse model
+      placeholder: Razer DeathAdder V2 Pro
+    validations:
+      required: true
+  - type: input
+    id: id
+    attributes:
+      label: Device id (vvvv:pppp)
+      placeholder: 1532:007d
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection
+      options:
+        - Wired
+        - 2.4 GHz receiver
+        - Bluetooth
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did, in order
+      description: e.g. "pressed DPI button 3 times, waited for sleep (~2 min), moved the mouse"
+    validations:
+      required: true
+  - type: textarea
+    id: dump
+    attributes:
+      label: Dumper output
+      description: Paste everything the window printed.
+      render: text
+    validations:
+      required: true

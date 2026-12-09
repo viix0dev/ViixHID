@@ -7,7 +7,7 @@ exactly which bytes changed.
 |---|---|
 | `Wiremouse.py` | GUI: captures with USBPcap, counts down so you change the setting at a marked moment, then shows the decoded reports and a before/after diff |
 | `analyze_capture.py` | Command line: decodes a `.pcap`/`.pcapng` you captured yourself (e.g. in Wireshark) |
-| `recorder_config.json` | USBPcap interface number + `USBPcapCMD.exe` path, used by `Wiremouse.py` |
+| `recorder_config.json` | Your USBPcap interface + `USBPcapCMD.exe` path; Wiremouse.py creates it on first save (not committed) |
 
 Requirements: Windows, [USBPcap](https://desowin.org/usbpcap/) (installed with
 Wireshark), Python 3.6+, no extra packages. Run from this folder: the tools read

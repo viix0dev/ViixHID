@@ -15,7 +15,7 @@ Windows users don't need Zadig to talk to it over raw USB:
 
 | File | What it is |
 |---|---|
-| `OpenMouse-AttackShark-X11.inf` | Binds Windows' built-in WinUSB driver to interface 2 only |
+| `ViixHID-AttackShark-X11.inf` | Binds Windows' built-in WinUSB driver to interface 2 only |
 | `sign-and-install.ps1` | Signs and installs the package |
 | `uninstall.ps1` | Removes it; Windows restores the HID driver on reconnect |
 | `Driver-Docs.md` | Why it's safe, signing routes, install and removal |

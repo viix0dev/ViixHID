@@ -5,7 +5,7 @@ HID feature reports; the X8SE and X11 share most of the protocol.
 
 | Model | Connection | Status | Folder |
 | :--- | :--- | :--- | :--- |
-| X11 | Wired / 2.4G / BT | Partly supported | [x11/](x11/) — WinUSB driver package, [implementation](https://github.com/viix0dev/OpenMouse-Bridge/tree/attackshark-x11-driver) |
+| X11 | Wired / 2.4G / BT | Partly mapped | [x11/](x11/) — WinUSB driver package, [implementation](https://github.com/viix0dev/OpenMouse-Bridge/tree/attackshark-x11-driver) |
 | X8SE | Wired / 2.4G | Protocol mapped | [x8se/](x8se/) — DPI + active stage verified, see [PROTOCOL.md](x8se/PROTOCOL.md) |
 | X3 | Wired / 2.4G / BT | Draft | [x3/](x3/) — hardware notes only, captures needed |
 

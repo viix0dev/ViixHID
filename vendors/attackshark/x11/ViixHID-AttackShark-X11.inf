@@ -1,4 +1,4 @@
-; OpenMouse-AttackShark-X11.inf
+; ViixHID-AttackShark-X11.inf
 ;
 ; Binds Microsoft's in-box WinUSB.sys to the CONFIGURATION interface
 ; (interface 2) of the Attack Shark X11 / R1 family so the OpenMouse Bridge can
@@ -26,7 +26,7 @@ Signature   = "$WINDOWS NT$"
 Class       = USBDevice
 ClassGuid   = {88BAE032-5A81-49F0-BC3D-A4FF138216D6}
 Provider    = %ProviderName%
-CatalogFile = OpenMouse-AttackShark-X11.cat
+CatalogFile = ViixHID-AttackShark-X11.cat
 DriverVer   = 08/16/2026,1.0.0.0
 PnpLockdown = 1
 
@@ -36,14 +36,14 @@ PnpLockdown = 1
 ; product, or another vendor.
 ; ---------------------------------------------------------------------------
 [Manufacturer]
-%ProviderName% = OpenMouse, NTamd64, NTarm64
+%ProviderName% = ViixHID, NTamd64, NTarm64
 
-[OpenMouse.NTamd64]
+[ViixHID.NTamd64]
 %DeviceName.FA60% = USB_Install, USB\VID_1D57&PID_FA60&MI_02
 %DeviceName.FA55% = USB_Install, USB\VID_1D57&PID_FA55&MI_02
 %DeviceName.FA61% = USB_Install, USB\VID_1D57&PID_FA61&MI_02
 
-[OpenMouse.NTarm64]
+[ViixHID.NTarm64]
 %DeviceName.FA60% = USB_Install, USB\VID_1D57&PID_FA60&MI_02
 %DeviceName.FA55% = USB_Install, USB\VID_1D57&PID_FA55&MI_02
 %DeviceName.FA61% = USB_Install, USB\VID_1D57&PID_FA61&MI_02
@@ -64,7 +64,7 @@ AddReg = Dev_AddReg
 HKR,,DeviceInterfaceGUIDs,0x10000,"{E001BC92-43DE-4903-A5D5-1FFE3E82900D}"
 
 [Strings]
-ProviderName    = "OpenMouse"
-DeviceName.FA60 = "Attack Shark X11 config interface (OpenMouse WinUSB)"
-DeviceName.FA55 = "Attack Shark X11 wired config interface (OpenMouse WinUSB)"
-DeviceName.FA61 = "Attack Shark R1 config interface (OpenMouse WinUSB)"
+ProviderName    = "ViixHID"
+DeviceName.FA60 = "Attack Shark X11 config interface (ViixHID WinUSB)"
+DeviceName.FA55 = "Attack Shark X11 wired config interface (ViixHID WinUSB)"
+DeviceName.FA61 = "Attack Shark R1 config interface (ViixHID WinUSB)"

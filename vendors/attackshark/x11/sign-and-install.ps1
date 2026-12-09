@@ -1,4 +1,4 @@
-# OpenMouse Attack Shark X11 — self-sign and install the WinUSB driver package.
+# ViixHID Attack Shark X11 — self-sign and install the WinUSB driver package.
 #
 # For a machine you control (testing). It creates a free self-signed
 # certificate, tells Windows to trust it, builds and signs the driver catalog,
@@ -16,13 +16,14 @@
 $ErrorActionPreference = 'Stop'
 
 $here    = Split-Path -Parent $MyInvocation.MyCommand.Path
-$inf     = Join-Path $here 'OpenMouse-AttackShark-X11.inf'
-$cat     = Join-Path $here 'OpenMouse-AttackShark-X11.cat'
-$subject = 'CN=OpenMouse Test Signing'
+$inf     = Join-Path $here 'ViixHID-AttackShark-X11.inf'
+$cat     = Join-Path $here 'ViixHID-AttackShark-X11.cat'
+$subject = 'CN=ViixHID Test Signing'
 
 if (-not (Test-Path $inf)) { throw "Cannot find $inf" }
 
-# Record a transcript the Bridge can read back if the install fails.
+# Record a transcript the OpenMouse Bridge reads back if the install fails
+# (it looks for this exact file name, so keep it).
 $transcript = Join-Path $env:TEMP 'openmouse-driver.log'
 Start-Transcript -Path $transcript -Force -ErrorAction SilentlyContinue | Out-Null
 

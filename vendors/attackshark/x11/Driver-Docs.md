@@ -1,6 +1,6 @@
-# OpenMouse Attack Shark X11 WinUSB driver package
+# Attack Shark X11 WinUSB driver package
 
-`OpenMouse-AttackShark-X11.inf` binds Microsoft's in-box **WinUSB** driver to
+`ViixHID-AttackShark-X11.inf` binds Microsoft's in-box **WinUSB** driver to
 **interface 2** (the configuration interface) of the Attack Shark X11 / R1
 family, so the OpenMouse Bridge can send settings over raw USB. It replaces the
 need for Zadig — it makes the same WinUSB assignment, but scoped and packaged by
@@ -31,11 +31,11 @@ a trusted certificate. There are two routes.
    ```
    inf2cat /driver:. /os:10_X64,10_ARM64
    ```
-2. Sign `OpenMouse-AttackShark-X11.cat` with your code-signing certificate
+2. Sign `ViixHID-AttackShark-X11.cat` with your code-signing certificate
    (attestation-signed through the Microsoft Partner Center for a fully silent,
    universally trusted install), e.g.:
    ```
-   signtool sign /fd sha256 /a /tr http://timestamp.digicert.com /td sha256 OpenMouse-AttackShark-X11.cat
+   signtool sign /fd sha256 /a /tr http://timestamp.digicert.com /td sha256 ViixHID-AttackShark-X11.cat
    ```
 3. Ship the `.inf` + signed `.cat` with the Bridge.
 
@@ -64,7 +64,7 @@ uses the WDK's `inf2cat` instead if you happen to have it installed.
 From an **administrator** prompt, with the mouse plugged in:
 
 ```
-pnputil /add-driver OpenMouse-AttackShark-X11.inf /install
+pnputil /add-driver ViixHID-AttackShark-X11.inf /install
 ```
 
 `pnputil` adds the package to the driver store and applies it to any matching
@@ -77,11 +77,11 @@ OpenMouse Bridge should then show it as controllable.
 Find the published name of the package, then delete it:
 
 ```
-pnputil /enum-drivers                      &:: look for Provider "OpenMouse"
+pnputil /enum-drivers                      &:: look for Provider "ViixHID"
 pnputil /delete-driver oemNN.inf /uninstall
 ```
 
 (Replace `oemNN.inf` with the published name shown by `/enum-drivers`.) Or, in
-Device Manager, right-click the "Attack Shark … config interface (OpenMouse
+Device Manager, right-click the "Attack Shark … config interface (ViixHID
 WinUSB)" device → Uninstall device → tick "Attempt to remove the driver". Unplug
 and replug the mouse afterwards.

@@ -18,12 +18,14 @@ vendors/logitech/     Logitech notes (G402 DPI button event)
 vendors/razer/        Razer notes (DeathAdder V2 Pro DPI button event)
 ```
 
-## Supported devices
+## Researched devices
+
+Devices I have captured and documented so far.
 
 | Vendor | Model | Status |
 | :--- | :--- | :--- |
 | Attack Shark | X8SE | Protocol mapped: DPI stages, active stage, checksum, readback, battery |
-| Attack Shark | X11 | Partly supported: WinUSB driver package |
+| Attack Shark | X11 | Partly mapped: WinUSB driver package |
 | Attack Shark | X3 | Draft: captures needed |
 | Logitech | G402 | DPI button event (HID++ `0x8100`) |
 | Razer | DeathAdder V2 Pro | DPI button event (report `0x05`) |
@@ -71,3 +73,7 @@ PyInstaller, and `dumper.exe` with Cargo, on every push to `main` and publishes 
 - **Attack Shark X11 protocol:** reverse-engineered by
   [HarukaYamamoto0](https://github.com/HarukaYamamoto0) in
   [attack-shark-x11-driver](https://github.com/HarukaYamamoto0/attack-shark-x11-driver).
+
+## License
+
+MIT, see [LICENSE](LICENSE). The X11 protocol data keeps its own MIT notice, included there.
