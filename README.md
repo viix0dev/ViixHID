@@ -43,20 +43,11 @@ Python 3, stdlib only. Windows with [USBPcap](https://desowin.org/usbpcap/)
 (installed with Wireshark). Run from `tools/capture/`.
 
 ```bash
-# Mark the moment of each change while Wireshark captures, then decode
-python dpi_marker.py [markers.json]
-python analyze_capture_v2.py capture.pcapng [markers.json] [--window 1.5]
-
-# One-shot: capture with USBPcapCMD, countdown, stop, auto-analyze
-python record_dpi_change.py [--reselect-interface] [--usbpcapcmd PATH]
-                            [--capture-args "-d {device} -o {output} -A"]
-                            [--wait-after 2.0] [--no-analyze]
-
-# Same as a GUI
-python Wiremouse.py
+python Wiremouse.py                                   # GUI: capture, mark, diff
+python analyze_capture.py capture.pcapng [capture.markers.json] [--window 1.5]
 ```
 
-Full workflow: [tools/capture/README.md](tools/capture/README.md).
+Details: [tools/capture/README.md](tools/capture/README.md).
 
 ## Device tools
 
@@ -74,3 +65,9 @@ All flags: `python x8se_dpi.py --help`.
 
 `.github/workflows/build-exe.yml` builds `x8se_dpi.exe` and `Wiremouse.exe` with
 PyInstaller, and `dumper.exe` with Cargo, on every push to `main` and publishes them to the `latest` release.
+
+## Credits
+
+- **Attack Shark X11 protocol:** reverse-engineered by
+  [HarukaYamamoto0](https://github.com/HarukaYamamoto0) in
+  [attack-shark-x11-driver](https://github.com/HarukaYamamoto0/attack-shark-x11-driver).

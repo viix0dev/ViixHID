@@ -54,8 +54,10 @@ X11.
 
 ## X11
 
-Protocol data comes from
-[HarukaYamamoto0/attack-shark-x11-driver](https://github.com/HarukaYamamoto0/attack-shark-x11-driver).
+The X11 protocol was reverse-engineered by
+[HarukaYamamoto0](https://github.com/HarukaYamamoto0) in
+[attack-shark-x11-driver](https://github.com/HarukaYamamoto0/attack-shark-x11-driver);
+the data here comes from that project.
 [x11/](x11/) holds a WinUSB driver package for interface 2 so Windows users
 don't need Zadig: see [x11/Driver-Docs.md](x11/Driver-Docs.md). Linux needs a
 udev rule; macOS (nusb) is untested.

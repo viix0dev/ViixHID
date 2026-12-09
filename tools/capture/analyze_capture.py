@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-analyze_capture.py — parses a USBPcap .pcapng capture (no tshark/scapy
+analyze_capture.py — parses a USBPcap .pcap or .pcapng capture (no tshark/scapy
 required) and:
 
   1. Reconstructs every HID class GET_REPORT / SET_REPORT transaction
      (matching SETUP + completion by IRP id), with real timestamps.
-  2. If given a markers.json (from dpi_marker.py), shows exactly what
+  2. If given a markers file (Wiremouse.py saves one next to each
+     capture), shows exactly what
      happened in a window around each marked "CHANGE" moment, and diffs
      the report state before vs. after each marker.
 
@@ -23,6 +24,61 @@ Notes:
 import json
 import struct
 import sys
+
+
+def parse_pcap_classic(path):
+    """Classic libpcap format (what USBPcapCMD.exe -o writes directly,
+    as opposed to the pcapng format Wireshark saves by default)."""
+    with open(path, "rb") as f:
+        data = f.read()
+
+    magic = struct.unpack_from("<I", data, 0)[0]
+    if magic == 0xA1B2C3D4:
+        endian, nano = "<", False
+    elif magic == 0xD4C3B2A1:
+        endian, nano = ">", False
+    elif magic == 0xA1B23C4D:
+        endian, nano = "<", True
+    elif magic == 0x4D3CB2A1:
+        endian, nano = ">", True
+    else:
+        raise ValueError(f"Not a recognized pcap/pcapng file (magic={magic:#x})")
+
+    _ver_maj, _ver_min, _thiszone, _sigfigs, snaplen, linktype = \
+        struct.unpack_from(endian + "HHiIII", data, 4)
+    interfaces = [{"linktype": linktype, "snaplen": snaplen}]
+
+    packets = []
+    pos = 24
+    n = len(data)
+    while pos + 16 <= n:
+        ts_sec, ts_frac, incl_len, orig_len = struct.unpack_from(
+            endian + "IIII", data, pos
+        )
+        pos += 16
+        pkt_data = data[pos:pos + incl_len]
+        pos += incl_len
+        us = ts_frac // 1000 if nano else ts_frac
+        ts = ts_sec * 1_000_000 + us
+        packets.append({
+            "iface_id": 0, "ts": ts, "cap_len": incl_len,
+            "orig_len": orig_len, "data": pkt_data,
+        })
+
+    return interfaces, packets
+
+
+def parse_capture_file(path):
+    """Auto-detect pcapng vs classic pcap and parse accordingly. Both
+    return the same (interfaces, packets) shape, with packet['ts'] always
+    in microseconds since the Unix epoch, so everything downstream (the
+    marker-window logic, timestamps) works unchanged either way."""
+    with open(path, "rb") as f:
+        magic = f.read(4)
+    magic_int = struct.unpack("<I", magic)[0]
+    if magic_int == 0x0A0D0D0A:
+        return parse_pcapng(path)
+    return parse_pcap_classic(path)
 
 
 # ---------------------------------------------------------------------------
@@ -179,6 +235,58 @@ def build_hid_transactions(parsed, t0):
 # Reporting
 # ---------------------------------------------------------------------------
 
+def diagnose_no_transactions(parsed):
+    """Explain an empty result instead of just reporting zero.
+
+    The usual cause is capturing the wrong USBPcap root hub: the capture is
+    full of traffic, just not the mouse's. The second cause is a real one —
+    changing DPI with the button on the mouse produces no host-to-device
+    traffic at all, because the mouse switches stage internally.
+    """
+    lines = []
+    lines.append("No HID control transactions were reconstructed.")
+    lines.append("")
+
+    by_transfer = {}
+    by_device = {}
+    for h in parsed:
+        by_transfer[h["transfer"]] = by_transfer.get(h["transfer"], 0) + 1
+        key = (h["device"], h["endpoint"], h["direction_in"], h["transfer"])
+        by_device[key] = by_device.get(key, 0) + 1
+
+    lines.append(f"What the capture DOES contain ({len(parsed)} USB packets):")
+    for kind, count in sorted(by_transfer.items(), key=lambda kv: -kv[1]):
+        lines.append(f"  {kind:<10} {count}")
+    lines.append("")
+    lines.append("Per device/endpoint:")
+    for (dev, ep, is_in, kind), count in sorted(by_device.items(),
+                                                key=lambda kv: -kv[1])[:15]:
+        lines.append(f"  device {dev:<3} endpoint 0x{ep:02x} "
+                     f"{'IN ' if is_in else 'OUT'} {kind:<10} {count}")
+    lines.append("")
+
+    if by_transfer.get("CONTROL", 0) == 0:
+        lines.append("There are ZERO control transfers here, so no SET_REPORT/")
+        lines.append("GET_REPORT could exist. The two things that cause this:")
+        lines.append("")
+        lines.append("  1. Wrong USBPcap interface. Each USBPcapN is one root")
+        lines.append("     hub. If the mouse is on a different hub you capture")
+        lines.append("     everything except the mouse. In Wireshark, expand")
+        lines.append("     each USBPcapN and pick the one that actually lists")
+        lines.append("     the mouse, then set that number in the recorder.")
+        lines.append("")
+        lines.append("  2. You changed DPI with the button on the mouse. That")
+        lines.append("     is handled inside the mouse and puts nothing on the")
+        lines.append("     bus. To capture the protocol you must change the")
+        lines.append("     setting in the vendor software.")
+    else:
+        lines.append("There are control transfers, but none matched a HID")
+        lines.append("GET_REPORT/SET_REPORT. The device may use a vendor")
+        lines.append("request type, or the config traffic may run over an")
+        lines.append("interrupt endpoint instead.")
+    return lines
+
+
 def fmt_txn(t):
     return (f"pkt={t['num']:6d} t={t['t']:9.3f}s {t['direction']:3s} "
             f"{t['request']:11s} reportType={t['reportType']} "
@@ -247,7 +355,7 @@ def main():
             markers_path = args[i]
             i += 1
 
-    interfaces, packets = parse_pcapng(pcap_path)
+    interfaces, packets = parse_capture_file(pcap_path)
     parsed = []
     for idx, p in enumerate(packets):
         h = parse_usbpcap_header(p, idx + 1)
@@ -265,6 +373,12 @@ def main():
           f"GET/SET_REPORT transactions.")
     print(f"Capture span: {(parsed[-1]['ts'] - t0) / 1e6:.3f}s")
 
+    if not transactions:
+        print()
+        for line in diagnose_no_transactions(parsed):
+            print(line)
+        return
+
     print_full_timeline(transactions)
 
     if markers_path:
@@ -273,7 +387,7 @@ def main():
         print_marker_windows(transactions, markers, window)
     else:
         print("\n(No markers.json given — showing full timeline only. "
-              "Pass a markers file from dpi_marker.py to get windowed "
+              "Pass the .markers.json Wiremouse.py saved to get windowed "
               "before/after diffs.)")
 
 
