@@ -3,14 +3,14 @@
 Offline tests for the X8SE protocol implementation in x8se_dpi.py.
 
 These run against bytes captured from a real X8SE - the profile writes in
-x8se/800to1600to800.pcapng and the battery event in X8SE_20260905_131001.pcap -
+800to1600to800.pcapng and the battery event in X8SE_20260905_131001.pcap -
 so they need no mouse, no dongle and no hidapi, just Python. The headline test is
 `test_regenerates_captured_packet`: it takes the profile the mouse actually had
 and regenerates, byte for byte, the packet the vendor software sent to switch
 DPI. If that passes, the layout and checksum are right.
 
 Run:
-    python x8se/test_protocol.py
+    python vendors/attackshark/x8se/test_protocol.py
 """
 
 import os
@@ -20,12 +20,12 @@ import types
 # x8se_dpi imports hidapi at module level for talking to the device; stub it so
 # these pure-logic tests run anywhere.
 sys.modules.setdefault("hid", types.ModuleType("hid"))
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import x8se_dpi as X  # noqa: E402
 
 
-# Captured from x8se/800to1600to800.pcapng.
+# Captured from 800to1600to800.pcapng.
 # Two SET_REPORT 0x04 packets: the vendor software switching 800 -> 1600 -> 800.
 SET_1600 = bytearray.fromhex(
     "04380100013f00000912252a2f38010100000000000000000"

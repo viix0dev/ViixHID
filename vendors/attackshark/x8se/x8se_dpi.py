@@ -6,8 +6,8 @@ Reads and writes DPI stages, the active stage, and polling rate over raw USB
 HID feature reports. Also exposes a generic report dumper so the remaining
 unknown reports can be mapped without going back to Wireshark every time.
 
-The protocol is documented in x8se/PROTOCOL.md. Everything this script relies
-on was verified against x8se/800to1600to800.pcapng and the mouse's own HID
+The protocol is documented in PROTOCOL.md. Everything this script relies
+on was verified against 800to1600to800.pcapng and the mouse's own HID
 report descriptor, except where noted below.
 
 Requires: pip install hidapi

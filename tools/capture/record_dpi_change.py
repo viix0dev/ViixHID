@@ -4,7 +4,7 @@ record_dpi_change.py — one-command capture for a single DPI change.
 
 Starts a USBPcap capture, walks you through the change with a countdown,
 stops the capture automatically 2 seconds after the change, and (if
-analyze_capture.py is in the same folder) immediately shows you what
+analyze_capture_v2.py is in the same folder) immediately shows you what
 happened.
 
 HONESTY NOTE: I don't have a Windows machine with USBPcap installed to
@@ -193,7 +193,7 @@ def main():
     ap.add_argument("--wait-after", type=float, default=2.0,
                      help="Seconds to keep capturing after the change (default 2.0)")
     ap.add_argument("--no-analyze", action="store_true",
-                     help="Skip auto-running analyze_capture.py on the result")
+                     help="Skip auto-running analyze_capture_v2.py on the result")
     args = ap.parse_args()
 
     usbpcapcmd = find_usbpcapcmd(args.usbpcapcmd)
@@ -240,11 +240,11 @@ def main():
 
     if not args.no_analyze:
         try:
-            import analyze_capture as ac
+            import analyze_capture_v2 as ac  # v1 lacks parse_capture_file
         except ImportError:
-            print("\n(analyze_capture.py not found alongside this script — "
+            print("\n(analyze_capture_v2.py not found alongside this script — "
                   "skipping auto-analysis. Run it manually:)")
-            print(f"  python analyze_capture.py {output_path} {markers_path}")
+            print(f"  python analyze_capture_v2.py {output_path} {markers_path}")
             return
 
         print("\n" + "=" * 60)

@@ -32,8 +32,8 @@ jobs:
 
     - name: Build Console EXE with PyInstaller
       run: |
-        pyinstaller --onefile --console x8se_dpi.py
-        pyinstaller --onefile --noconsole Wiremouse.py
+        pyinstaller --onefile --console vendors/attackshark/x8se/x8se_dpi.py
+        pyinstaller --onefile --noconsole tools/capture/Wiremouse.py
 
     - name: Publish to GitHub Releases
       uses: softprops/action-gh-release@v2

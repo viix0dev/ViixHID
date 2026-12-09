@@ -2,7 +2,7 @@
 
 Status: **verified against capture + the device's own HID report descriptor.**
 
-Everything below was derived from two captures — `x8se/800to1600to800.pcapng`
+Everything below was derived from two captures — `800to1600to800.pcapng`
 (the vendor software changing DPI 800 -> 1600 -> 800) and
 `X8SE_20260905_131001.pcap` (which turned out to contain no DPI change, but did
 capture the battery event) — and cross-checked against the

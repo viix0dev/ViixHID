@@ -25,10 +25,10 @@ or looks boring. An error message is useful data.
    ```
 
 3. Download this project (green **Code** button > **Download ZIP** on the repo
-   page), unzip it, and `cd` into the folder. For example:
+   page), unzip it, and `cd` into the X8SE folder. For example:
 
    ```
-   cd Downloads\WireMouse-main
+   cd Downloads\ViixHID-main\vendors\attackshark\x8se
    ```
 
 Close the Attack Shark vendor software completely before testing — if it's

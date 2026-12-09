@@ -1,5 +1,19 @@
 # DPI capture toolkit
 
+| File | What it does |
+|---|---|
+| `dpi_marker.py` | Countdown + timestamp marker to run beside a Wireshark capture; writes `markers.json` |
+| `analyze_capture.py` | Decodes HID `GET_REPORT`/`SET_REPORT` from a `.pcapng`, diffs reports around markers |
+| `analyze_capture_v2.py` | Same, plus classic `.pcap` (what `USBPcapCMD.exe -o` writes) and a diagnosis when nothing decodes |
+| `record_dpi_change.py` | One command: runs USBPcapCMD, counts down, stops, then auto-analyzes with `analyze_capture_v2.py` |
+| `Wiremouse.py` | Tkinter GUI version of `record_dpi_change.py` (capture, countdown, analysis report) |
+| `recorder_config.json` | USBPcap interface number + USBPcapCMD path, read by the recorders from the current folder |
+
+Run the scripts from this folder: the recorders read `recorder_config.json`
+and write `captures/` relative to the current directory.
+
+The rest of this page covers the marker + analyzer workflow.
+
 Two small, dependency-free Python scripts that sit on top of your existing
 Wireshark + USBPcap workflow, so you stop having to eyeball hex bytes by hand.
 
