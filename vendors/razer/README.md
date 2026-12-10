@@ -31,7 +31,23 @@ Notes:
   repeated), so the same DPI twice in a row can be a real press.
 - Captured with Synapse closed. In Razer's "driver mode" (set by Synapse) the
   DPI button stops changing the DPI on its own, so the reports may differ.
-- Open question: what the mouse sends when it wakes from sleep (whether it
-  resends `05 02` and whether anything marks it as a wake).
+
+### Sleep and wake
+
+The same report `0x05` marks sleep and wake. On waking, the mouse resends its
+current DPI about 10 ms later, with no button pressed:
+
+```
+[  61.321s] 000c:0001: 02 00 00 00 ...              consumer keys released
+[  61.322s] 0001:0000: 05 09 02 01 00 ...           went to sleep
+[  95.449s] 0001:0000: 05 09 03 01 00 ...           woke up
+[  95.458s] 0001:0000: 05 02 06 40 06 40 00 ...     DPI resent (1600), not a press
+[  96.234s] 0001:0000: 05 0c 00 00 00 ...           unknown, seen once after waking
+```
+
+To tell a real press from a wake, ignore the first `05 02` that arrives
+shortly after `05 09 03`. The same pattern showed up in both cycles captured.
+Sleep and wake are read from the timing; the capture had no notes on what was
+done.
 
 Captured on the 2.4 GHz receiver with [`tools/dumper`](../../tools/dumper/).
