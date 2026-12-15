@@ -9,6 +9,7 @@ OpenMouse project.
 
 ```
 tools/dumper/         dumper: prints every HID input report a device sends (Rust)
+tools/sniffer/        sniffer: live view of the reports between a device and its vendor app (Rust)
 tools/capture/        USBPcap capture + analysis scripts (vendor-independent)
 vendors/attackshark/  Attack Shark protocol notes, captures and device tools
   x8se/               X8SE protocol, captures, x8se_dpi.py and offline tests
@@ -39,6 +40,13 @@ Prints every input report a device sends, to see what a button press does.
 Read-only. Download `dumper.exe` from the `latest` release, double-click it and
 pick the device. Details: [tools/dumper/](tools/dumper/README.md).
 
+## Sniffer
+
+Shows, live, what the vendor app sends to the mouse and what the mouse answers.
+Needs [USBPcap](https://desowin.org/usbpcap/) (installed with Wireshark).
+Download `sniffer.exe` from the `latest` release, double-click it and pick the
+device. Details: [tools/sniffer/](tools/sniffer/README.md).
+
 ## Capture tools
 
 Python 3, stdlib only. Windows with [USBPcap](https://desowin.org/usbpcap/)
@@ -66,7 +74,7 @@ All flags: `python x8se_dpi.py --help`.
 ## Builds
 
 `.github/workflows/build-exe.yml` builds `x8se_dpi.exe` and `Wiremouse.exe` with
-PyInstaller, and `dumper.exe` with Cargo, on every push to `main` and publishes them to the `latest` release.
+PyInstaller, and `dumper.exe` and `sniffer.exe` with Cargo, on every push to `main` and publishes them to the `latest` release.
 
 ## Credits
 

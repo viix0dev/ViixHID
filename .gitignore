@@ -7,7 +7,8 @@ __pycache__
 # Tests & Captures
 captures/
 # C code for some analysis
-reverse.c# Rust build output
+reverse.c
+# Rust build output
 target/
 # Local USBPcap settings, written by Wiremouse.py
 recorder_config.json

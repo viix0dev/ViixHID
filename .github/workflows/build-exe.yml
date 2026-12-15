@@ -39,6 +39,10 @@ jobs:
       run: cargo build --release
       working-directory: tools/dumper
 
+    - name: Build sniffer
+      run: cargo test && cargo build --release
+      working-directory: tools/sniffer
+
     - name: Publish to GitHub Releases
       uses: softprops/action-gh-release@v2
       with:
@@ -48,4 +52,5 @@ jobs:
           dist/x8se_dpi.exe
           dist/Wiremouse.exe
           tools/dumper/target/release/dumper.exe
+          tools/sniffer/target/release/sniffer.exe
         generate_release_notes: true
