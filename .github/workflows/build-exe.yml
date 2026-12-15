@@ -43,6 +43,13 @@ jobs:
       run: cargo test && cargo build --release
       working-directory: tools/sniffer
 
+    # The release's "Source code" zips come from the commit its tag points to.
+    - name: Move the latest tag to this commit
+      if: github.ref_type != 'tag'
+      run: |
+        git tag -f latest
+        git push -f origin latest
+
     - name: Publish to GitHub Releases
       uses: softprops/action-gh-release@v2
       with:
@@ -53,4 +60,15 @@ jobs:
           dist/Wiremouse.exe
           tools/dumper/target/release/dumper.exe
           tools/sniffer/target/release/sniffer.exe
-        generate_release_notes: true
+        body: |
+          Built from ${{ github.sha }} on every push to `main`.
+
+          | File | What it is |
+          | :--- | :--- |
+          | `dumper.exe` | Prints every input report a device sends (DPI button, etc.). Read-only. |
+          | `sniffer.exe` | Shows, live, what the vendor app sends to the mouse and what it answers. Needs USBPcap. |
+          | `Wiremouse.exe` | Capture GUI: countdown, markers and a before/after diff. Needs USBPcap. |
+          | `x8se_dpi.exe` | Attack Shark X8SE DPI tool. |
+
+          How to use each: see the [README](https://github.com/${{ github.repository }}#readme).
+        generate_release_notes: ${{ github.ref_type == 'tag' }}
