@@ -1,0 +1,17 @@
+{
+  "name": "hidscope",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node src/decoders.test.ts"
+  },
+  "devDependencies": {
+    "@types/w3c-web-hid": "^1.0.7",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}
