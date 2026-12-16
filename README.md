@@ -50,6 +50,8 @@ device. Details: [tools/sniffer/](tools/sniffer/README.md).
 
 ## HIDScope (web)
 
+**[hidscope.vercel.app](https://hidscope.vercel.app/)** · [demo without a mouse](https://hidscope.vercel.app/#demo)
+
 The dumper in the browser, nothing to install. Connect a mouse over WebHID,
 press a button, and see which bytes changed since the previous report, decoded
 where the protocol is mapped here. Chrome or Edge on desktop. Details:
