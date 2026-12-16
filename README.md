@@ -10,6 +10,7 @@ OpenMouse project.
 ```
 tools/dumper/         dumper: prints every HID input report a device sends (Rust)
 tools/sniffer/        sniffer: live view of the reports between a device and its vendor app (Rust)
+tools/web/            HIDScope: the dumper in the browser over WebHID, with byte diffs and decoders (TypeScript)
 tools/capture/        USBPcap capture + analysis scripts (vendor-independent)
 vendors/attackshark/  Attack Shark protocol notes, captures and device tools
   x8se/               X8SE protocol, captures, x8se_dpi.py and offline tests
@@ -46,6 +47,13 @@ Shows, live, what the vendor app sends to the mouse and what the mouse answers.
 Needs [USBPcap](https://desowin.org/usbpcap/) (installed with Wireshark).
 Download `sniffer.exe` from the `latest` release, double-click it and pick the
 device. Details: [tools/sniffer/](tools/sniffer/README.md).
+
+## HIDScope (web)
+
+The dumper in the browser, nothing to install. Connect a mouse over WebHID,
+press a button, and see which bytes changed since the previous report, decoded
+where the protocol is mapped here. Chrome or Edge on desktop. Details:
+[tools/web/](tools/web/README.md).
 
 ## Capture tools
 
