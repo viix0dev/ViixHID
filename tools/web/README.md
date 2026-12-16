@@ -6,8 +6,10 @@ sends, over WebHID, with nothing to install. Use it to see what a button press
 
 It only reads: it never writes to the device.
 
-Open the page with `#demo` at the end of the URL to replay the DeathAdder V2 Pro
-capture from [vendors/razer](../../vendors/razer/README.md) without a mouse.
+**Live: [hidscope.vercel.app](https://hidscope.vercel.app/)**
+
+[hidscope.vercel.app/#demo](https://hidscope.vercel.app/#demo) replays the DeathAdder V2 Pro
+capture from [vendors/razer](../../vendors/razer/README.md), no mouse needed.
 
 ## Use
 
