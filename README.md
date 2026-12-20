@@ -30,7 +30,7 @@ Devices I have captured and documented so far.
 | Attack Shark | X11 | Partly mapped: WinUSB driver package |
 | Attack Shark | X3 | Draft: captures needed |
 | Logitech | G402 | DPI button event (HID++ `0x8100`) |
-| Razer | DeathAdder V2 Pro | DPI button event (report `0x05`) |
+| Razer | DeathAdder V2 Pro | DPI button event (report `0x05`) and wake marker, confirmed on hardware |
 
 Details per vendor: [attackshark](vendors/attackshark/README.md),
 [logitech](vendors/logitech/README.md), [razer](vendors/razer/README.md).
