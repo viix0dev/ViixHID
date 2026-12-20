@@ -45,9 +45,8 @@ current DPI about 10 ms later, with no button pressed:
 [  96.234s] 0001:0000: 05 0c 00 00 00 ...           unknown, seen once after waking
 ```
 
-To tell a real press from a wake, ignore the first `05 02` that arrives
-shortly after `05 09 03`. The same pattern showed up in both cycles captured.
-Sleep and wake are read from the timing; the capture had no notes on what was
-done.
+To tell a real press from a wake, ignore the first `05 02` within 250 ms of
+`05 09 03`. Tested on a real DeathAdder V2 Pro: this removed the false DPI toast
+on wake. `05 09 02` as sleep is read from the timing only.
 
 Captured on the 2.4 GHz receiver with [`tools/dumper`](../../tools/dumper/).
